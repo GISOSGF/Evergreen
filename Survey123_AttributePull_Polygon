@@ -1,0 +1,32 @@
+/**
+ * Use: Link ANY geometry (Point, Line, Polygon) to a Survey and pass along attributes from layers in AGOL/Enterprise to Survey123
+ * Instructions: Replace the placeholders in ALL CAPS with your specific info.
+ **/
+
+// 1. SETUP: Replace with your specific Survey and Portal info
+var surveyID = "REPLACE_WITH_SURVEY_ID"; 
+var portalURL = "PORTAL";
+
+// 2. IDENTITY: This is your Primary Key (usually GlobalID)
+var parentID = $feature.GlobalID; 
+
+// 3. ATTRIBUTES: Replace the strings in quotes with your actual field names
+// If a field doesn't exist in a layer, the script will just skip it.
+var val1 = HasKey($feature, "REPLACE_WITH_FIELD_1") ? $feature.REPLACE_WITH_FIELD_1 : "";
+var val2 = HasKey($feature, "REPLACE_WITH_FIELD_2") ? $feature.REPLACE_WITH_FIELD_2 : "";
+
+// 4. URL CONSTRUCTION
+// Ensure the 'field:NAME' matches the 'name' column in your Survey123 XLSForm
+var url = "https://survey123.arcgis.com/share/" + surveyID + 
+          "?portalUrl=" + portalURL + 
+          "&field:TARGET_GUID_FIELD=" + parentID;
+
+if (!IsEmpty(val1)) {
+    url += "&field:TARGET_FIELD_1=" + UrlEncode(val1);
+}
+
+if (!IsEmpty(val2)) {
+    url += "&field:TARGET_FIELD_2=" + UrlEncode(val2);
+}
+
+return url;
